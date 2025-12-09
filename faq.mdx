@@ -1,0 +1,108 @@
+---
+title: Frequently Asked Questions
+description: Common questions and answers to help you troubleshoot and make the most of Blank Trigger.
+---
+
+## Account Management
+
+Manage your Blank Trigger account efficiently to ensure seamless access to your documentation space.
+
+<Tabs>
+  <Tab title="Update Profile" icon="user">
+    Navigate to your profile settings. Click **Account** > **Profile**, then enter your new details and save changes.
+  </Tab>
+  <Tab title="Password Reset" icon="lock">
+    Go to the login page and select **Forgot Password**. Enter your email to receive a reset link valid for 1 hour.
+  </Tab>
+  <Tab title="Two-Factor Authentication" icon="shield">
+    Enable 2FA in **Security** settings. Scan the QR code with your authenticator app and confirm the code.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Always use a strong, unique password and enable 2FA to protect your documentation projects.
+</Callout>
+
+## Content Organization Tips
+
+Organize your documentation for better collaboration and navigation.
+
+<ExpandableGroup>
+  <Expandable title="How do I create nested pages?">
+    Use the page tree in the editor sidebar. Drag pages under parent folders to create hierarchy. For example:
+
+    ```
+    /docs
+    ├── getting-started.mdx
+    └── api/
+        └── endpoints.mdx
+    ```
+  </Expandable>
+
+  <Expandable title="Best practices for tags and search">
+    Add descriptive tags like `api`, `guide`, or `changelog` to pages. Users search via the global search bar, which indexes titles, content, and tags.
+  </Expandable>
+</ExpandableGroup>
+
+<Columns cols={2}>
+  <Card title="Folder Structure" icon="folder" href="/docs/organization">
+    Plan your docs with clear folders for APIs, guides, and references.
+  </Card>
+  <Card title="Versioning Docs" icon="git-branch" href="/docs/versioning">
+    Maintain multiple versions using branches or dedicated spaces.
+  </Card>
+</Columns>
+
+## Performance Issues
+
+Resolve common performance problems to keep your documentation loading quickly.
+
+<Steps>
+  <Step title="Check Image Optimization" icon="image">
+    Compress images to `<500KB`. Use WebP format for better compression.
+
+    <CodeGroup tabs="CLI,Online">
+      ```bash
+      # Using ImageMagick
+      convert input.jpg -quality 80 output.webp
+      ```
+
+      ```bash
+      # Squoosh CLI
+      npx @squoosh/cli input.jpg --webp '{"quality":80}'
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Minify Code Blocks">
+    Remove unnecessary whitespace in code examples. Limit large code blocks to `<50 lines`.
+  </Step>
+  <Step title="Enable Caching">
+    In space settings, turn on **CDN Caching** and set TTL to `1 day`.
+  </Step>
+</Steps>
+
+| Issue                  | Likely Cause             | Quick Fix                  |
+|------------------------|--------------------------|----------------------------|
+| Slow page loads        | Unoptimized images       | Compress to `<500KB`       |
+| High bounce rate       | Long code blocks         | Use `focus` attribute      |
+| Search delays          | Too many untagged pages  | Add tags to all pages      |
+
+## Support Resources
+
+Access help when you need it.
+
+<Columns cols={3}>
+  <Card title="Community Forum" icon="users" href="https://forum.blanktrigger.com" target="_blank">
+    Ask questions and share solutions with other users.
+  </Card>
+  <Card title="API Reference" icon="code" href="/docs/api">
+    Full API docs with code samples.
+  </Card>
+  <Card title="Contact Support" icon="mail" href="/support/ticket" cta="Open Ticket">
+    Priority support for Pro users.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Pro users get 24/7 email support and dedicated Slack channels.
+</Callout>

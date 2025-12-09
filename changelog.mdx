@@ -1,0 +1,149 @@
+---
+title: Changelog
+description: Track updates and improvements to Blank Trigger with release notes and version history.
+---
+
+## Overview
+
+Stay informed about the latest enhancements, bug fixes, and breaking changes in Blank Trigger. You review this changelog to understand updates and plan migrations. Each release includes categorized changes to help you adopt new features quickly.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or join the Discord community to receive notifications for new releases.
+</Callout>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v2.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documentation spaces, enabling multiple users to edit simultaneously.
+- Introduced advanced search with full-text indexing and filters for tags and authors.
+
+## Improvements
+
+- Optimized page load times by `>40%` through lazy-loading components.
+- Enhanced mobile responsiveness for better viewing on tablets and phones.
+
+## Bug Fixes
+
+- Fixed intermittent save failures during high-concurrency edits.
+- Resolved markdown rendering issues with nested lists.
+
+</Update>
+
+<Update label="2024-09-25" description="v2.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Removed legacy `v1` API endpoints; migrate to `v2` paths like `/api/v2/triggers`.
+- Updated default theme configuration; customize via `theme.json`.
+
+## New Features
+
+- Integrated webhook triggers for automated documentation builds on Git pushes.
+- Added version history with diff views for tracking changes over time.
+
+## Bug Fixes
+
+- Corrected authentication token expiration handling.
+- Patched cross-site scripting vulnerabilities in user-generated content.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.5.0" tags={["bugfix", "improvement"]}>
+
+## Improvements
+
+- Streamlined onboarding with interactive tutorials.
+- Boosted export options including PDF and Markdown bundles.
+
+## Bug Fixes
+
+- Fixed sidebar navigation collapse on window resize.
+- Addressed import errors for large ZIP archives.
+
+</Update>
+
+## Migration Guide
+
+Follow these steps to upgrade Blank Trigger smoothly.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+    Export your documentation spaces using the built-in exporter.
+  </Step>
+  <Step title="Update Dependencies" icon="package">
+    Refresh your integrations with the latest SDK.
+  </Step>
+  <Step title="Run Migration Script" icon="play">
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      // Update triggers to v2 format
+      import { migrateTriggers } from '@blank-trigger/sdk';
+      await migrateTriggers({ apiKey: process.env.API_KEY });
+      ```
+      ```python
+      # Update triggers to v2 format
+      from blank_trigger import migrate_triggers
+      migrate_triggers(api_key=os.getenv('API_KEY'))
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Test Changes" icon="check-circle">
+    Verify workflows in a staging environment.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Review the [migration checklist](https://docs.blanktrigger.com/migration) for version-specific instructions.
+</Callout>
+
+## Feature Highlights
+
+Discover standout updates across releases.
+
+<Columns cols={3}>
+  <Card title="Real-Time Collaboration" icon="users" href="/docs/collaboration">
+    Edit documents with your team in real time, with live cursors and conflict resolution.
+  </Card>
+  <Card title="Webhook Triggers" icon="zap" href="/docs/webhooks">
+    Automate builds and deployments directly from your Git repository.
+  </Card>
+  <Card title="Advanced Search" icon="search" href="/docs/search">
+    Find content instantly with semantic search and custom filters.
+  </Card>
+</Columns>
+
+## Upcoming Changes
+
+<ExpandableGroup>
+  <Expandable title="v2.2.0 Planned Features" default-open="false">
+
+    - AI-powered content suggestions.
+    - Custom plugin marketplace.
+
+  </Expandable>
+  <Expandable title="Deprecations">
+
+    - Legacy export formats will be removed in v2.3.0.
+
+  </Expandable>
+</ExpandableGroup>
+
+<Tabs>
+  <Tab title="By Category" icon="list">
+    
+    | Release | New Features | Bug Fixes |
+    |---------|--------------|-----------|
+    | v2.1.0 | 2 | 2 |
+    | v2.0.0 | 2 | 2 |
+    | v1.5.0 | 0 | 2 |
+
+  </Tab>
+  <Tab title="By Date" icon="calendar">
+
+    Review releases chronologically above.
+
+  </Tab>
+</Tabs>

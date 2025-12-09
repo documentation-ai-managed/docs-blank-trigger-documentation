@@ -1,0 +1,116 @@
+---
+title: Managing Your Documentation
+description: Step-by-step instructions on organizing, editing, and collaborating on your project docs.
+---
+
+## Overview
+
+Blank Trigger provides a powerful documentation space where you can create, organize, and collaborate on project docs. This guide walks you through essential tasks to get started and maintain high-quality documentation.
+
+<Callout kind="tip">
+  Start with a clear structure: Use frontmatter for metadata and H2 headings for sections to ensure consistent navigation.
+</Callout>
+
+## Creating and Editing Pages
+
+Follow these steps to create new pages or edit existing ones in your Blank Trigger workspace.
+
+<Steps>
+  <Step title="Create a New Page" icon="file-plus">
+    Navigate to your docs root or desired folder. Click the `+ New Page` button and enter a filename like `guide.mdx`.
+  </Step>
+  <Step title="Add Frontmatter" icon="settings">
+    At the top of your file, add YAML frontmatter:
+
+    ```yaml
+    ---
+    title: Your Page Title
+    description: Brief page summary.
+    ---
+    ```
+
+    Ensure no blank lines inside the frontmatter to avoid parsing errors.
+  </Step>
+  <Step title="Write Content" icon="edit-3">
+    Use H2 (`##`) as your first heading. Add markdown, code blocks, and components like `<Callout>` for rich formatting.
+  </Step>
+  <Step title="Preview and Save" icon="eye">
+    Use the live preview to check rendering. Save changes to publish instantly.
+  </Step>
+</Steps>
+
+## Organizing Content Structure
+
+Organize your docs into a logical hierarchy using folders and frontmatter. Blank Trigger auto-generates navigation from your file structure.
+
+| Structure Level | Best Practice | Example |
+|-----------------|---------------|---------|
+| Root Folders    | Group by category | `guides/`, `api/`, `changelog/` |
+| Page Files      | Use `.mdx` extension | `quickstart.mdx`, `api-reference.mdx` |
+| Navigation      | H2 for sections, frontmatter for titles | `title: "API Reference"` |
+
+<Columns cols={2}>
+  <Card title="Folder Structure" icon="folder" href="/docs/folder-setup">
+    Plan your sidebar navigation early for better user experience.
+  </Card>
+  <Card title="Search Optimization" icon="search" href="/docs/seo-tips">
+    Add descriptions and keywords to improve discoverability.
+  </Card>
+</Columns>
+
+## Collaboration Features
+
+Invite team members to collaborate in real-time. Assign roles like editor or viewer.
+
+<Tabs>
+  <Tab title="Invite Collaborators" icon="users">
+    Go to workspace settings > Members > Add email. They receive an invite link.
+  </Tab>
+  <Tab title="Review Changes" icon="git-branch">
+    Use inline comments and `@mentions` to discuss edits. Resolve threads before merging.
+  </Tab>
+  <Tab title="Share Preview" icon="share-2">
+    Generate public preview links for stakeholders without accounts.
+  </Tab>
+</Tabs>
+
+## Version Control Basics
+
+Blank Trigger integrates with Git for version history. Connect your repo to track changes.
+
+<CodeGroup tabs="Git CLI,Blank Trigger UI">
+  ```bash
+  # Clone your docs repo
+  git clone https://github.com/your-org/blank-trigger-docs.git
+  cd blank-trigger-docs
+
+  # Make changes and commit
+  git add guide.mdx
+  git commit -m "Update managing docs guide"
+  git push origin main
+  ```
+  ```markdown
+  In Blank Trigger UI:
+  1. Edit page
+  2. Click "Commit Changes"
+  3. Add descriptive message
+  4. Auto-syncs to GitHub
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Git Workflows" default-open="false">
+  For branching:
+
+  ```bash
+  git checkout -b feature/new-guide
+  # Edit files
+  git push origin feature/new-guide
+  # Create PR in GitHub
+  ```
+
+  Merge via pull requests to maintain clean history.
+</Expandable>
+
+<Callout kind="info">
+  All changes are automatically versioned. Use the history panel to revert if needed.
+</Callout>

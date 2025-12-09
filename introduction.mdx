@@ -1,0 +1,111 @@
+---
+title: Welcome to Blank Trigger Documentation
+description: An overview of Blank Trigger, a platform for organizing and managing your project documentation efficiently.
+---
+
+## Overview
+
+Blank Trigger provides a centralized space for you to create, organize, and publish project documentation. You build knowledge bases with Markdown-powered pages, version control, and search capabilities. Customize themes and integrate with your workflows to keep teams aligned.
+
+<Callout kind="success">
+Blank Trigger scales from solo projects to enterprise teams. Start free with unlimited pages.
+</Callout>
+
+## Key Benefits
+
+Blank Trigger streamlines your documentation process with powerful features.
+
+<Columns cols={3}>
+  <Card title="Intuitive Editor" icon="edit-3" href="/docs/editor">
+    Write in Markdown with live preview. Embed code, diagrams, and media seamlessly.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="/docs/versions">
+    Track changes with Git-like diffs. Roll back anytime without losing work.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="/docs/search">
+    Full-text search finds answers instantly. Sidebar navigation keeps content accessible.
+  </Card>
+</Columns>
+
+## Get Started
+
+Follow these steps to launch your first documentation space.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `blanktrigger.com` with your email. Verify in seconds.
+  </Step>
+  <Step title="New Space" icon="plus">
+    Click "New Space" and name it, like "Project Alpha Docs". Choose public or private access.
+  </Step>
+  <Step title="Add First Page" icon="file-plus">
+    Create `introduction.mdx`. Use the editor for content.
+
+    <CodeGroup tabs="Markdown,MDX">
+      ```markdown
+      # Welcome
+
+      Start writing your docs here.
+      ```
+      ```jsx
+      ---
+      title: Welcome
+      ---
+
+      ## Overview
+
+      Use components like `<Callout>`.
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Publish" icon="globe">
+    Hit "Publish". Share the live URL with your team.
+  </Step>
+</Steps>
+
+## Brand Guidelines
+
+Maintain consistency with Blank Trigger's visual identity.
+
+### Colors
+
+| Name       | Hex Value  | Usage                  |
+|------------|------------|------------------------|
+| Primary   | `#3B82F6` | Buttons, links, accents |
+| Secondary | `#1E40AF` | Headings, backgrounds  |
+| Success   | `#10B981` | Confirmations          |
+| Danger    | `#EF4444` | Errors, alerts         |
+
+<Tabs>
+  <Tab title="Logos" icon="image">
+    Download SVG or PNG logos from the assets kit. Use primary blue (`#3B82F6`) on white backgrounds.
+
+    <Image
+      src="https://via.placeholder.com/400x100/3B82F6/FFFFFF?text=Blank+Trigger+Logo"
+      alt="Blank Trigger logo in primary blue"
+      width="400"
+      height="100"
+    />
+  </Tab>
+  <Tab title="Typography" icon="font">
+    Use Inter font family. Headings: bold 24px+. Body: regular 16px.
+
+    ```css
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+    }
+    h1, h2 {
+      font-weight: 700;
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Customization" default-open="false">
+  Override theme colors via CSS variables like `--primary: #3B82F6`. See `/docs/themes` for full options.
+
+  <Callout kind="tip">
+    Test changes in preview mode before publishing.
+  </Callout>
+</Expandable>

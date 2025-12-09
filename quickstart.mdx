@@ -1,0 +1,118 @@
+---
+title: Quickstart Guide
+description: Learn how to set up your first documentation space and start creating content right away.
+---
+
+## Overview
+
+Get started with Blank Trigger Documentation in minutes. Follow these steps to create your account, set up a documentation space, build your first page, and navigate effectively. This guide uses simple, web-based actions—no downloads required.
+
+<Callout kind="tip">
+  Bookmark your dashboard after setup for quick access to your spaces.
+</Callout>
+
+## Create Your Account
+
+Sign up quickly using your preferred method.
+
+<Tabs>
+  <Tab title="Email" icon="mail">
+    Visit `blanktrigger.com/signup` and enter your email address. Verify via the confirmation link sent to your inbox.
+  </Tab>
+  <Tab title="GitHub" icon="github">
+    Click "Sign up with GitHub". Authorize the app to access your repositories for seamless integration.
+  </Tab>
+  <Tab title="Google" icon="search">
+    Select "Sign up with Google". Grant permissions for account linking.
+  </Tab>
+</Tabs>
+
+## Initial Setup
+
+Once logged in, configure your first documentation space.
+
+<Steps>
+  <Step title="Create Space" icon="plus">
+    Click **New Space** in the dashboard. Name it `MyProjectDocs` and select a template like "API Reference".
+  </Step>
+  <Step title="Customize Settings" icon="settings">
+    Go to **Space Settings**. Set your brand color to `#3B82F6` and enable features like search and analytics.
+  </Step>
+  <Step title="Invite Collaborators" icon="users">
+    Add team members by email. Assign roles: **Admin**, **Editor**, or **Viewer**.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Sign Up] --> B[Create Space]
+    B --> C[Configure Settings]
+    C --> D[First Page]
+    D --> E[Publish & Share]
+```
+
+## Create Your First Page
+
+Build content using MDX for rich formatting.
+
+<Steps>
+  <Step title="Add Page" icon="file-plus">
+    In your space, click **New Page**. Title it "Introduction".
+  </Step>
+  <Step title="Edit Content" icon="edit-3">
+    Use the editor to add frontmatter and body. Here's a basic example:
+  </Step>
+</Steps>
+
+<CodeGroup tabs="MDX,YAML">
+```mdx
+---
+title: Introduction
+description: Welcome to your docs.
+---
+
+## Overview
+
+Your content starts here.
+```
+```yaml
+title: Introduction
+description: Welcome to your docs.
+```
+</CodeGroup>
+
+<Callout kind="success">
+  Preview changes live in the editor. Publish when ready.
+</Callout>
+
+## Basic Navigation
+
+Master the interface to work efficiently.
+
+| Section | Icon | Purpose |
+|---------|------|---------|
+| Dashboard | <code>home</code> | View all spaces |
+| Pages | <code>file-text</code> | Manage page hierarchy |
+| Settings | <code>settings</code> | Configure space options |
+| Analytics | <code>bar-chart-3</code> | Track visitor metrics |
+
+<Columns cols={2}>
+  <Card title="Explore Templates" icon="layout" href="/docs/templates">
+    Use pre-built layouts to speed up page creation.
+  </Card>
+  <Card title="Advanced Editing" icon="code" href="/docs/editor">
+    Learn MDX components for interactive docs.
+  </Card>
+  <Card title="Integrations" icon="plug" href="/docs/integrations">
+    Connect GitHub, Slack, and more.
+  </Card>
+  <Card title="Publish & Share" icon="share-2" href="/docs/publishing">
+    Deploy custom domains easily.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  - **Page not visible?** Check publish status in Settings.
+  - **Slow loading?** Optimize images and code blocks.
+  - **Need help?** Contact support at `support@blanktrigger.com`.
+</Expandable>

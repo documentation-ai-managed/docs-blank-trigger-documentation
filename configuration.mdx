@@ -1,0 +1,151 @@
+---
+title: Customizing Your Space
+description: Explore options for tailoring your documentation space to fit your project's needs and branding.
+---
+
+## Overview
+
+Customize your Blank Trigger documentation space to match your brand and workflow. Adjust themes, control access, set up integrations, and manage exports with simple tools. Start with the dashboard to apply changes instantly.
+
+<Columns cols={2}>
+  <Card title="Theme Options" icon="palette" href="#theme-options">
+    Set colors, fonts, and layouts.
+  </Card>
+  <Card title="Access Controls" icon="shield" href="#access-controls">
+    Manage who views and edits docs.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Connect to GitHub, Slack, and more.
+  </Card>
+  <Card title="Export/Import" icon="upload" href="#export-import">
+    Backup or migrate your content.
+  </Card>
+</Columns>
+
+## Theme and Layout Options
+
+Tailor the visual identity of your space using the theme editor. Upload your logo, select from preset layouts, or define custom CSS.
+
+<Steps>
+  <Step title="Access Theme Settings" icon="settings">
+    Navigate to **Space Settings {arrow-right} Theme**.
+  </Step>
+  <Step title="Choose Brand Colors" icon="palette">
+    Enter your primary color, such as `#3B82F6` for Blank Trigger's blue.
+  </Step>
+  <Step title="Preview and Save" icon="eye">
+    View live preview and apply changes site-wide.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JSON,YAML">
+```json
+{
+  "theme": {
+    "primaryColor": "#3B82F6",
+    "fontFamily": "Inter, sans-serif",
+    "layout": "sidebar"
+  }
+}
+```
+```yaml
+theme:
+  primaryColor: "#3B82F6"
+  fontFamily: "Inter, sans-serif"
+  layout: sidebar
+```
+</CodeGroup>
+
+<Callout kind="tip">
+  Use the live preview to test dark mode toggles before saving.
+</Callout>
+
+## Access Controls
+
+Define permissions for viewers, editors, and admins. Set granular controls at the space, page, or section level.
+
+| Role       | View | Edit | Admin | Invite |
+|------------|------|------|-------|--------|
+| Viewer     | ✅   | ❌   | ❌    | ❌     |
+| Editor     | ✅   | ✅   | ❌    | ❌     |
+| Admin      | ✅   | ✅   | ✅    | ✅     |
+
+<Tabs>
+  <Tab title="Public Access" icon="globe">
+    Enable public read access for marketing pages.
+    
+    ```javascript
+    // In space config
+    access: {
+      public: true,
+      readOnly: true
+    }
+    ```
+  </Tab>
+  <Tab title="Team Invites" icon="users">
+    Add team members via email or SSO.
+    
+    ```javascript
+    // Invite API
+    await fetch('/api/invite', {
+      method: 'POST',
+      body: JSON.stringify({ email: 'user@company.com', role: 'editor' })
+    });
+    ```
+  </Tab>
+</Tabs>
+
+## Integration Settings
+
+Connect your space to external services for seamless workflows. Configure webhooks for deployments or sync with Git repositories.
+
+<ExpandableGroup>
+  <Expandable title="GitHub Integration" default-open="true">
+    Link your repo to auto-publish changes.
+    
+    1. Generate a personal access token.
+    2. Enter repo URL and token in **Integrations {arrow-right} Git**.
+    3. Enable auto-sync on push.
+  </Expandable>
+  <Expandable title="Webhook Setup">
+    Receive notifications on page updates.
+    
+    ```bash
+    curl -X POST https://api.blanktrigger.com/webhook \
+      -H "Authorization: Bearer {YOUR_TOKEN}" \
+      -d '{"event": "page.updated", "url": "https://yourspace.com/docs"}'
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+## Export and Import Features
+
+Backup your content or migrate to another space. Export as Markdown, PDF, or ZIP; import from GitHub or ZIP files.
+
+<Callout kind="alert">
+  Exports include all pages, assets, and configs. Large spaces may take several minutes.
+</Callout>
+
+<Steps>
+  <Step title="Export Content">
+    Go to **Space Settings {arrow-right} Export** and select format.
+  </Step>
+  <Step title="Download ZIP">
+    Receive a complete archive with MDX files and images.
+  </Step>
+  <Step title="Import to New Space">
+    Upload ZIP in the target space's import tool.
+  </Step>
+</Steps>
+
+```json
+// Example exported config
+{
+  "space": {
+    "name": "My Project Docs",
+    "pages": ["introduction.mdx", "api.mdx"]
+  }
+}
+```
+
+These options ensure your documentation space scales with your project. Apply changes and monitor via the activity log.
